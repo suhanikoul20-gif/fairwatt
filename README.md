@@ -24,6 +24,8 @@ SGCC data: 40,258 homes with recorded use, 3,579 confirmed theft cases, five run
 | Who is wrongly accused more often? | Under the usual rule, honest homes with gaps in 2016: 18.9 in 1,000, against 5.5 for homes with few gaps |
 | Does a detector trained on past cases notice new tampering? | No. It flags 2% to 3% of tampered homes at a 5% false-alert level |
 | And one trained on simulated tampering? | 46% to 76% on average, depending on how much is hidden, but it does not find the past cases |
+| How fast is tampering noticed? | Slowly: 6% after one month, 24% after three, 69% after six (90% of use hidden) |
+| How many honest homes are needed to set the limit? | About 1,000 or more; with 100 the list is usually empty |
 | Effect of oversampling before the split (a common mistake) | F1 rises from 0.47 to 0.96 with no real gain |
 
 ![Limit](figures/limit.png) ![Tampering](figures/tamper.png)
@@ -44,6 +46,7 @@ python train.py       # downloads the data, five runs, about 30 minutes on two C
 python evaluate.py
 python tamper.py
 python leak.py
+python more.py        # history length, speed of detection, size of the calibration set
 python figures.py
 python site_data.py   # writes docs/data.json for the demo
 ```
