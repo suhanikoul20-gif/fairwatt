@@ -1,4 +1,4 @@
-"""About 120 readable numbers per home. The same steps are repeated in the web page (docs/index.html)."""
+"""95 readable numbers per home. The same steps are repeated in the web page (docs/app.js)."""
 import numpy as np, pandas as pd
 
 def _run(b):
