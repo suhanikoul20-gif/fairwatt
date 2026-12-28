@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FairWatt live demo</title>
+<style>
+:root{--ink:#1b2430;--mute:#596475;--line:#d8dee6;--soft:#f3f6f8;--teal:#0b6e69;--red:#b4341f;--gold:#9a6200}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:#fff}main{max-width:1080px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:32px;margin:0;letter-spacing:-.01em}h2{font-size:22px;margin:44px 0 4px}p{margin:4px 0 14px;max-width:72ch}.mute{color:var(--mute)}
+label{font-weight:600;font-size:15px}input[type=range]{width:100%;accent-color:var(--teal)}select{font:inherit;padding:9px 12px;border:1px solid #a9b4c1;border-radius:8px;background:#fff;max-width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.card{background:var(--soft);border-radius:12px;padding:16px 20px}.card b{font-size:30px;display:block;line-height:1.2}.card h3{margin:0 0 8px;font-size:16px}.card div{margin-top:6px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:28px}@media(max-width:820px){.grid,.two{grid-template-columns:1fr}}canvas{width:100%;display:block}
+.v{border-radius:12px;padding:18px 20px;color:#fff;background:var(--teal)}.v b{font-size:24px;display:block;line-height:1.25}
+.r{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;font-size:14px;margin:8px 0}.r i{display:block;height:11px;border-radius:0 4px 4px 0;background:var(--red)}.r i.g{background:var(--teal)}
+.ctl{margin:14px 0}button{font:inherit;font-weight:600;padding:9px 14px;border:1px solid #a9b4c1;border-radius:8px;background:#fff;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7cc4bf;outline-offset:2px}
+.key span{display:inline-block;margin-right:18px;font-size:14px}.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+</style></head><body><main>
+<h1>FairWatt</h1><p class="mute">Finds electricity theft in smart-meter readings, and lets you decide how many honest homes may be wrongly accused.</p>
+<p id="load" role="status">Loading the model…</p><div id="app" hidden>
+<h2>Make an inspection list</h2><p>These are 8,052 real homes the model never trained on. Choose how large a share of the list may be honest homes. FairWatt makes the longest list that respects your limit on average.</p>
+<label for="q">Honest homes allowed on the list: <span id="qv"></span></label><input id="q" type="range" min="5" max="50" step="5" value="20">
+<div class="two"><div class="card"><h3>FairWatt</h3><div><b id="a1"></b>homes to inspect</div><div><b id="a2"></b>thefts found</div><div><b id="a3"></b>honest homes on the list</div></div>
+<div class="card"><h3>Usual rule (score of 50% or more)</h3><div><b id="b1"></b>homes to inspect</div><div><b id="b2"></b>thefts found</div><div><b id="b3"></b>honest homes on the list</div></div></div>
+<canvas id="dots" width="2080" height="300" role="img" aria-label="Each square is one home on the FairWatt list"></canvas><p class="key"><span><i style="background:#b4341f"></i>theft confirmed by inspectors</span><span><i style="background:#93a1b1"></i>no theft found</span></p>
+<h2>Look at one home, then tamper with it</h2><p>Pick a real home. Then pretend its owner starts hiding part of the electricity used, and watch the two detectors. The first learned from past confirmed cases. The second learned from simulated tampering.</p>
+<div class="grid"><section><label for="home">Home</label> <select id="home"></select><canvas id="chart" width="1300" height="520" role="img" aria-label="Daily electricity use of the chosen home" style="margin-top:12px"></canvas>
+<div class="ctl"><label for="cut">Hidden share of electricity: <span id="cutv"></span></label><input id="cut" type="range" min="0" max="95" step="5" value="0"></div>
+<div class="ctl"><label for="start">Tampering starts: <span id="startv"></span></label><input id="start" type="range" min="60" max="1000" step="5" value="730"></div>
+<button id="reset">Undo tampering</button> <button id="reveal">What did inspectors find?</button> <span id="truth" aria-live="polite"></span></section>
+<section aria-live="polite"><h3 style="margin:0 0 6px;font-size:16px">Like past theft cases?</h3><div id="verdict" class="v"></div><h3 style="margin:16px 0 6px;font-size:16px">Recent tampering?</h3><div id="v2" class="v"></div><h3 style="margin:20px 0 4px">What stood out</h3><p class="mute" style="font-size:14px">Red raises suspicion. Green lowers it.</p><div id="why"></div></section></div>
+<h2>Please read</h2><p>A place on the list is a reason to check a meter. It is not proof of theft. The model partly relies on gaps in the readings, which can also come from a faulty meter. The data comes from China (State Grid Corporation, 2014 to 2016), so it must be tested again before use anywhere else.</p>
+</div></main><script src="app.js"></script></body></html>

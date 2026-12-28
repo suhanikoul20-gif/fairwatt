@@ -1,0 +1,3 @@
+data/
+results/part_*.npz
+__pycache__/

@@ -1,0 +1,1 @@
+{"before the split":{"accuracy":95.8,"f1":0.957,"auc":0.989,"ap":0.992},"inside training only":{"accuracy":93.1,"f1":0.472,"auc":0.869,"ap":0.548},"no oversampling":{"accuracy":93.1,"f1":0.418,"auc":0.879,"ap":0.577}}
